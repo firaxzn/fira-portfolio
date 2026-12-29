@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Comment | My Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body class="portfolio-page comment-page">
+
+    <!-- NAVIGATION -->
+    <header class="site-nav">
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="game.html">Game</a>
+            <a href="comment.html" class="active">Comment</a>
+            <a href="contact.html">Contact</a>
+            <a href="galeri.html">Gallery</a>
+        </nav>
+
+        <button id="themeButton">Change Theme</button>
+
+    </header>
+
+    <main class="comment-container">
+
+        <!-- PAGE TITLE -->
+        <p class="decoration">✧ ── ♡ ── ✧</p>
+        
+        <h1 class="page-title">Leave A Comment</h1>
+
+        <!-- MAIN CONTENT -->
+        <section class="comment-layout">
+
+            <!-- COMMENT FORM -->
+            <div class="comment-form-card">
+
+                <div class="comment-card-heading">
+                    <h2>Share Your Thoughts</h2>
+                    <div class="card-divider">♡</div>
+                </div>
+
+                <form id="commentForm">
+
+                    <label for="commentName">Your Name</label>
+
+                    <input
+                        type="text"
+                        id="commentName"
+                        placeholder="Enter your name..."
+                        maxlength="35"
+                        required
+                    >
+
+                    <label for="commentMessage">Your Comment</label>
+
+                    <textarea
+                        id="commentMessage"
+                        rows="5"
+                        placeholder="Write your comment here..."
+                        maxlength="300"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="comment-send">
+                        Send Comment ♡
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- GUESTBOOK -->
+            <div class="guestbook-card">
+
+                <div class="comment-card-heading">
+                    <h2>Guestbook</h2>
+                    <div class="card-divider">♡</div>
+                </div>
+
+                <div id="commentsList"></div>
+
+            </div>
+
+        </section>
+
+            <p class="decoration">✧ ── ♡ ── ✧</p>
+       
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

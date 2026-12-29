@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Game</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="portfolio-page">
+
+    <!-- NAVBAR -->
+    
+    <header class="site-nav">
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="game.html" class="active">Game</a>
+            <a href="comment.html">Comment</a>
+            <a href="contact.html">Contact</a>
+            <a href="galeri.html">Gallery</a>
+        </nav>
+
+        <button id="themeButton">Change Theme</button>
+
+    </header>
+
+
+    <!-- GAME SECTION -->
+    <main class="game-container">
+
+        <p class="decoration">✧ ── ♡ ── ✧</p>
+
+        <h1 class="page-title">Mini Game</h1>
+
+        <section class="game-card">
+
+            <p class="game-icon">🎲</p>
+
+            <h2>Guess The Number</h2>
+
+            <p>Guess a secret number between 1 and 100.</p>
+
+            <input type="number"
+                   id="guessInput"
+                   min="1"
+                   max="100"
+                   placeholder="Enter your number">
+
+            <button id="checkButton">Check Guess</button>
+
+            <p id="gameMessage" aria-live="polite"></p>
+
+            <div class="guess-history">
+                <h3>Guess History</h3>
+                <div id="historyList"></div>
+            </div>
+            
+        </section>
+
+        <p class="decoration">✧ ── ♡ ── ✧</p>
+
+    </main>
+
+    <!-- Game Popup -->
+    <div id="gamePopup" class="popup-overlay">
+        <div class="popup-box">
+            <div id="popupIcon" class="popup-icon"></div>
+            <h2 id="popupTitle"></h2>
+            <p id="popupText"></p>
+            <div class="popup-progress"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
