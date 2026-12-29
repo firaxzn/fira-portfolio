@@ -15,6 +15,56 @@ section {
     scroll-margin-top: 80px;
 }
 
+/* MINI DIGITAL CLOCK */
+
+.mini-clock {
+    position: absolute;
+    top: 90px;
+    right: 20px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+
+    padding: 10px 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+#clockTime {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+#clockDate {
+    font-family: 'Lora', serif;
+    font-size: 9px;
+    color: var(--accent);
+}
+
+@media (max-width: 600px) {
+    .mini-clock {
+        top: 80px;
+        right: 10px;
+        padding: 7px 10px;
+    }
+
+    #clockTime {
+        font-size: 16px;
+    }
+
+    #clockDate {
+        font-size: 8px;
+    }
+}
+
 /* LIGHT MODE */
 :root {
     --heading-gap: 30px;
@@ -481,8 +531,8 @@ body.portfolio-page {
     max-width: 350px;
     margin: 20px auto;
     overflow: hidden;
-    border: 5px solid var(--border);
-    border-radius: 15px;
+    border: 3px solid var(--border);
+    border-radius: 25px;
 }
 
 .game-image img {
@@ -511,6 +561,385 @@ body.portfolio-page {
     transition: 0.3s ease;
 }
 
+
+/* MEMORY MATCHING GAME */
+
+.memory-game {
+    max-width: 450px;
+}
+
+.memory-info {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 15px 8px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.memory-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.memory-info span {
+    font-family: 'Lora', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--accent);
+}
+
+.memory-info strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    color: var(--text);
+}
+
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px auto;
+    max-width: 340px;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background-color: var(--background);
+    color: var(--main);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.memory-card:hover:not(:disabled) {
+    transform: scale(1.06);
+}
+
+.memory-card.flipped {
+    background-color: var(--card);
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+    background-color: var(--background);
+    border-color: var(--accent);
+    cursor: default;
+    opacity: 0.7;
+}
+
+.memory-card:disabled {
+    cursor: default;
+}
+
+.memory-message {
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    color: var(--accent);
+    margin: 15px 0;
+}
+
+#memoryRestart {
+    background-color: var(--main);
+    color: var(--button-text);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-family: 'Lora', serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#memoryRestart:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 480px) {
+    .memory-board {
+        gap: 8px;
+    }
+
+    .memory-card {
+        font-size: 25px;
+    }
+}
+
+
+/* BAKERY RUSH GAME */
+
+.bakery-game {
+    max-width: 450px;
+}
+
+/* SCORE */
+
+.rush-score {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.rush-score div {
+    flex: 1;
+    padding: 10px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.rush-score span {
+    display: block;
+    font-family: 'Lora', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--accent);
+}
+
+.rush-score strong {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--text);
+}
+
+/* CUSTOMER */
+
+.rush-customer {
+    padding: 15px 10px;
+    margin: 15px 0;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.rush-face {
+    font-size: 48px;
+    margin-bottom: 7px;
+    animation: customerBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes customerBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.rush-customer p {
+    font-family: 'Lora', serif;
+    font-size: 11px;
+    color: var(--accent);
+}
+
+.rush-customer h3 {
+    margin-top: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--text);
+}
+
+/* PATIENCE TIMER */
+
+.rush-patience {
+    margin: 18px 0;
+    text-align: left;
+}
+
+.patience-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.patience-label span {
+    font-family: 'Lora', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--accent);
+}
+
+.patience-label strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--text);
+}
+
+.patience-track {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+#rushBar {
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.1s linear;
+}
+
+/* FOOD CHOICES */
+
+.rush-instruction {
+    margin: 15px 0 10px;
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.rush-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.rush-food {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 85px;
+    padding: 10px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-size: 30px;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.rush-food span {
+    font-family: 'Lora', serif;
+    font-size: 11px;
+}
+
+.rush-food:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: var(--card);
+}
+
+.rush-food:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* MESSAGE */
+
+.rush-message {
+    min-height: 20px;
+    margin: 13px 0;
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+/* START BUTTON */
+
+#rushStart {
+    padding: 12px 25px;
+    background: var(--main);
+    color: var(--button-text);
+    border: none;
+    border-radius: 25px;
+    font-family: 'Lora', serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#rushStart:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 480px) {
+    .rush-food {
+        min-height: 78px;
+        font-size: 27px;
+    }
+
+    .rush-customer h3 {
+        font-size: 20px;
+    }
+}
+
+/* BAKERY RUSH POPUP */
+
+.rush-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(40, 25, 25, 0.35);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.rush-popup.show {
+    display: flex;
+}
+
+.rush-popup-content {
+    width: 85%;
+    max-width: 300px;
+    padding: 25px 20px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    text-align: center;
+    animation: popupAppear 0.35s ease;
+}
+
+#rushPopupIcon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.rush-popup-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--text);
+}
+
+.rush-popup-content p {
+    margin-top: 8px;
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
 
 /*COMMENT PAGE*/
 
@@ -1433,6 +1862,18 @@ body.dark-mode.comment-page {
     margin-bottom: 8px;
 }
 
+.movie-list p a {
+    color: var(--text) !important;
+    text-decoration: none !important;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.movie-list p a:hover {
+    color: var(--accent) !important;
+    padding-left: 8px;
+}
+
 /* Animasi bila senarai muncul */
 
 .movie-hobby[open] .movie-list {
@@ -1458,6 +1899,25 @@ body.dark-mode.comment-page {
     }
 }
 
+/* Hobby Interaction Label */
+
+.interaction-label {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Lora', serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    opacity: 0.8;
+    transition: 0.3s ease;
+}
+
+.music-hobby:hover .interaction-label,
+.movie-hobby:hover .interaction-label {
+    opacity: 1;
+    letter-spacing: 2px;
+}
+
 /* EDUCATION */
 
 .education-card {
@@ -1481,7 +1941,7 @@ body.dark-mode.comment-page {
     text-align: left;
     border: 2px solid var(--border);
     color: var(--text);
-    border-radius: 6px;
+    border-radius: 10px;
 }
 
 .education-table td:first-child {
@@ -1587,4 +2047,47 @@ body.dark-mode.comment-page {
 
 .assignment-card a:hover {
     transform: scale(1.05);
+}
+
+/* Practical Work Hover Animation */
+
+.assignment-category summary {
+    transition: 0.3s ease;
+}
+
+.assignment-category summary:hover .interaction-label {
+    opacity: 1;
+    letter-spacing: 2px;
+    transform: translateX(5px);
+}
+
+/* BACK TO TOP BUTTON */
+
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+
+    width: 38px;
+    height: 38px;
+
+    background: var(--main);
+    color: var(--button-text);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+#backToTop:hover {
+    transform: translateY(-4px);
+    background: var(--accent);
 }

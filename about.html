@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>About Me</title>
+    <title>Fira's Portfolio</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -25,6 +25,12 @@
             <a href="galeri.html">Gallery</a>
             <a href="assignment.html">Assignment</a>
         </nav>
+
+        <!-- MINI DIGITAL CLOCK -->
+<div class="mini-clock">
+    <span id="clockTime">00:00:00</span>
+    <span id="clockDate">Monday, 29 December 2026</span>
+</div>
 
         <button id="themeButton">Change Theme</button>
 
@@ -72,40 +78,40 @@
             <div class="skill-item">
                 <div class="skill-info">
                     <strong>HTML</strong>
-                    <span>85%</span>
+                    <span>80%</span>
                 </div>
                 <div class="skill-bar">
-                    <div class="skill-fill" style="width: 85%;"></div>
+                    <div class="skill-fill" style="width: 80%;"></div>
                 </div>
             </div>
 
             <div class="skill-item">
                 <div class="skill-info">
                     <strong>CSS</strong>
-                    <span>75%</span>
+                    <span>70%</span>
                 </div>
                 <div class="skill-bar">
-                    <div class="skill-fill" style="width: 75%;"></div>
+                    <div class="skill-fill" style="width: 70%;"></div>
                 </div>
             </div>
 
             <div class="skill-item">
                 <div class="skill-info">
                     <strong>JavaScript</strong>
-                    <span>55%</span>
+                    <span>45%</span>
                 </div>
                 <div class="skill-bar">
-                    <div class="skill-fill" style="width: 55%;"></div>
+                    <div class="skill-fill" style="width: 45%;"></div>
                 </div>
             </div>
 
             <div class="skill-item">
                 <div class="skill-info">
                     <strong>Communication</strong>
-                    <span>90%</span>
+                    <span>85%</span>
                 </div>
                 <div class="skill-bar">
-                    <div class="skill-fill" style="width: 90%;"></div>
+                    <div class="skill-fill" style="width: 85%;"></div>
                 </div>
             </div>
 
@@ -132,6 +138,7 @@
                 <span class="vinyl"></span>
                 <span class="music-heading">
                     <strong>Listening to Music</strong>
+                    <small class="interaction-label">✧ CLICK TO DISCOVER ✧</small>
                 </span>
             </summary>
 
@@ -167,14 +174,18 @@
                 <span class="movie-icon" aria-hidden="true">🎬</span>
                 <span class="movie-title">
                     <strong>Watching Movies</strong>
+                    <small class="interaction-label">✧ CLICK TO DISCOVER ✧</small>
                 </span>
             </summary>
 
             <div class="movie-list">
                 <h4>My Favourite Movies</h4>
-                <p>01. The Chronicles of Narnia: Prince Caspian</p>
-                <p>02. Pride & Prejudice</p>
-                <p>03. Divergent</p>
+                <p><a href="https://www.google.com/search?q=The+Chronicles+of+Narnia+Prince+Caspian+movie"
+           target="_blank">01. The Chronicles of Narnia: Prince Caspian</a></p>
+                <p><a href="https://www.google.com/search?q=Pride+and+Prejudice+movie"
+           target="_blank">02. Pride & Prejudice</a></p>
+                <p><a href="https://www.google.com/search?q=Divergent+movie"
+           target="_blank">03. Divergent</a></p>
             </div>
         </details>
 
@@ -192,7 +203,7 @@
     <table class="education-table">
 
         <tr>
-            <td>2021</td>
+            <td>2021 - 2025</td>
             <td>
                 <strong>SPM</strong>
                 <br>
@@ -201,7 +212,7 @@
         </tr>
 
         <tr>
-            <td>2026</td>
+            <td>2026 - Present</td>
             <td>
                 <strong>Diploma in Information Technology</strong>
                 <br>
@@ -216,8 +227,10 @@
         <p class="decoration">✧ ── ♡ ── ✧</p>
 
     </main>
+    
+    <!-- BACK TO TOP BUTTON -->
+<button id="backToTop" title="Back to Top">↑</button>
 
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>

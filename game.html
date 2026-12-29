@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Game</title>
+    <title>Fira's Portfolio</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -27,6 +27,12 @@
             <a href="galeri.html">Gallery</a>
             <a href="assignment.html">Assignment</a>
         </nav>
+
+        <!-- MINI DIGITAL CLOCK -->
+<div class="mini-clock">
+    <span id="clockTime">00:00:00</span>
+    <span id="clockDate">Monday, 29 December 2026</span>
+</div>
 
         <button id="themeButton">Change Theme</button>
 
@@ -96,6 +102,136 @@
 
 </section>
 
+
+<!-- MEMORY MATCHING GAME -->
+
+<section class="game-card memory-game">
+
+    <p class="game-icon">🎀</p>
+
+    <h2>Memory Matching</h2>
+
+    <p>
+        Find all the matching pairs and test your memory!
+    </p>
+
+    <div class="memory-info">
+        <div>
+            <span>MOVES</span>
+            <strong id="memoryMoves">0</strong>
+        </div>
+
+        <div>
+            <span>PAIRS</span>
+            <strong id="memoryPairs">0 / 4</strong>
+        </div>
+
+        <div>
+            <span>TIME</span>
+            <strong id="memoryTime">00:00</strong>
+        </div>
+    </div>
+
+    <div class="memory-board" id="memoryBoard">
+
+        <button class="memory-card" data-card="flower">?</button>
+        <button class="memory-card" data-card="bow">?</button>
+        <button class="memory-card" data-card="heart">?</button>
+        <button class="memory-card" data-card="star">?</button>
+
+        <button class="memory-card" data-card="star">?</button>
+        <button class="memory-card" data-card="flower">?</button>
+        <button class="memory-card" data-card="bow">?</button>
+        <button class="memory-card" data-card="heart">?</button>
+
+    </div>
+
+    <p id="memoryMessage" class="memory-message">
+        Find the matching pairs!
+    </p>
+
+    <button id="memoryRestart">Restart Game</button>
+
+</section>
+
+
+<!-- BAKERY RUSH GAME -->
+<section class="game-card bakery-game">
+
+    <p class="game-icon">🥐</p>
+    <h2>Bakery Rush</h2>
+
+    <p class="game-description">
+        Serve your customers before they run out of patience!
+    </p>
+
+    <!-- SCORE -->
+    <div class="rush-score">
+        <div>
+            <span>SCORE</span>
+            <strong id="rushScore">0</strong>
+        </div>
+
+        <div>
+            <span>CUSTOMER</span>
+            <strong id="rushCustomer">1 / 5</strong>
+        </div>
+    </div>
+
+    <!-- CUSTOMER -->
+    <div class="rush-customer">
+        <div class="rush-face" id="rushFace">🐰</div>
+
+        <p id="rushCustomerName">A customer is here!</p>
+
+        <h3 id="rushOrder">I'd like a croissant, please!</h3>
+    </div>
+
+    <!-- PATIENCE TIMER -->
+    <div class="rush-patience">
+        <div class="patience-label">
+            <span>♡ CUSTOMER PATIENCE</span>
+        </div>
+
+        <div class="patience-track">
+            <div id="rushBar"></div>
+        </div>
+    </div>
+
+    <!-- FOUR FOOD CHOICES -->
+    <p class="rush-instruction">Choose the correct order!</p>
+
+    <div class="rush-options" id="rushOptions">
+
+        <button type="button" class="rush-food">🥐<span>Croissant</span></button>
+        <button type="button" class="rush-food">🧁<span>Cupcake</span></button>
+        <button type="button" class="rush-food">🍪<span>Cookie</span></button>
+        <button type="button" class="rush-food">🍩<span>Donut</span></button>
+
+    </div>
+
+    <p id="rushMessage" class="rush-message">
+        Let's serve our first customer! ♡
+    </p>
+
+    <button type="button" id="rushStart">
+        Start Game ♡
+    </button>
+
+</section>
+
+<!-- BAKERY POPUP -->
+<div id="rushPopup" class="rush-popup">
+    <div class="rush-popup-content">
+        <div id="rushPopupIcon">💗</div>
+        <h2 id="rushPopupTitle">Thank You!</h2>
+        <p id="rushPopupText">
+            Thank you for serving me!
+        </p>
+    </div>
+</div>
+
+
         <p class="decoration">✧ ── ♡ ── ✧</p>
 
     </main>
@@ -110,7 +246,9 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- BACK TO TOP BUTTON -->
+<button id="backToTop" title="Back to Top">↑</button>
 
+    <script src="script.js"></script>
 </body>
 </html>
