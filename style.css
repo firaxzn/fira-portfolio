@@ -36,7 +36,7 @@ body.dark-mode {
     --card: #48212B;
     --main: #722F37;
     --text: #F7E5CE;
-    --border: #C5A477;
+    --border: #C6A15B;
     --accent: #C5A477;
     --button-text: #F7E5CE;
     --polaroid-bg: #49363a;
@@ -319,7 +319,9 @@ body.portfolio-page {
 
 /* GAME BUTTONS */
 
-.game-card button {
+
+.game-card button,
+.game-card .play-game-button {
     background-color: var(--main);
     color: var(--button-text);
     border: none;
@@ -327,14 +329,19 @@ body.portfolio-page {
     padding: 12px 22px;
     margin: 5px;
     font-family: 'Lora', serif;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
     transition: transform 0.3s;
+    text-decoration: none;
+    display: inline-block;
 }
 
-.game-card button:hover {
+.game-card button:hover,
+.game-card .play-game-button:hover {
     transform: scale(1.05);
 }
+
 
 .game-card button:disabled {
     opacity: 0.6;
@@ -464,6 +471,44 @@ body.portfolio-page {
     font-family: "Lora", serif;
     font-size: 15px;
     border: 1px solid var(--border);
+}
+
+
+/* FRUIT CATCHING GAME */
+
+.game-image {
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 5px solid var(--border);
+    border-radius: 15px;
+}
+
+.game-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.game-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.game-tags span {
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    transition: 0.3s ease;
 }
 
 
@@ -1179,8 +1224,8 @@ body.dark-mode.comment-page {
 .music-hobby {
     background-color: var(--card);
     color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    border: 2px solid var(--border);
+    border-radius: 20px;
     padding: 15px;
     width: 90%;
     margin: 15px auto 25px;
@@ -1320,8 +1365,8 @@ body.dark-mode.comment-page {
 .movie-hobby {
     background-color: var(--card);
     color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    border: 2px solid var(--border);
+    border-radius: 20px;
     padding: 15px;
     width: 90%;
     margin: 0 auto 15px;
@@ -1350,6 +1395,7 @@ body.dark-mode.comment-page {
 .movie-icon {
     display: inline-block;
     font-size: 45px;
+    transition: transform 0.3s ease;
 }
 
 .movie-title strong {
@@ -1361,29 +1407,7 @@ body.dark-mode.comment-page {
 /* Gerakan bila cursor sentuh */
 
 .movie-hobby:not([open]) .movie-toggle:hover .movie-icon {
-    animation: movieMove 0.5s ease;
-}
-
-@keyframes movieMove {
-    0%, 100% {
-        transform: rotate(0);
-    }
-
-    50% {
-        transform: rotate(-15deg) translateY(-5px);
-    }
-}
-
-/* Berpusing bila card dibuka */
-
-.movie-hobby[open] .movie-icon {
-    animation: movieSpin 2s linear ;
-}
-
-@keyframes movieSpin {
-    to {
-        transform: rotate(180deg);
-    }
+    transform: scale(1.15);
 }
 
 /* Senarai Movie */
@@ -1468,4 +1492,99 @@ body.dark-mode.comment-page {
 
 .education-table td {
     line-height: 1.6;
+}
+
+
+/* ASSIGNMENT PAGE */
+
+.assignment-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.assignment-subtitle {
+    font-family: 'Lora', serif;
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.assignment-category {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    margin: 20px auto;
+    text-align: left;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.assignment-category summary {
+    padding: 22px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.assignment-category summary::-webkit-details-marker {
+    display: none;
+}
+
+.assignment-category[open] .category-arrow {
+    transform: rotate(180deg);
+}
+
+.assignment-content {
+    padding: 20px 25px;
+    border-top: 1px solid var(--border);
+}
+
+.assignment-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 12px 0;
+    color: var(--text);
+}
+
+.assignment-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.assignment-card p {
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ASSIGNMENT BUTTON */
+
+.assignment-card a {
+    display: inline-block;
+    background-color: var(--main);
+    color: var(--button-text);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    margin-top: 15px;
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.assignment-card a:hover {
+    transform: scale(1.05);
 }

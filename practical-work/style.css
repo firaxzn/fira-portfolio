@@ -1,0 +1,379 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+
+    background-color: #eee5d5;
+    color: #49352f;
+
+    font-family: Georgia, serif;
+    line-height: 1.7;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+body > h1,
+body > h2,
+body > p,
+body > ul,
+body > ol,
+body > img,
+body > a,
+body > table {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =================================
+   HEADING
+================================= */
+
+h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #743f43;
+
+    border-bottom: 2px solid #b89b7b;
+    padding-bottom: 15px;
+    margin-bottom: 35px;
+
+    letter-spacing: 2px;
+}
+
+h2 {
+    color: #743f43;
+    font-size: 25px;
+
+    margin-top: 35px;
+    margin-bottom: 12px;
+}
+
+/* =================================
+   PARAGRAPH
+================================= */
+
+p {
+    background-color: #f8f2e8;
+    padding: 20px 25px;
+
+    border-left: 4px solid #9b6b60;
+    border-radius: 5px;
+
+    box-shadow: 0 4px 12px rgba(75, 48, 38, 0.08);
+}
+
+/* =================================
+   LIST
+================================= */
+
+ul,
+ol {
+    background-color: #f8f2e8;
+    padding: 20px 20px 20px 45px;
+
+    border: 1px solid #d3bfa7;
+    border-radius: 8px;
+}
+
+li {
+    padding: 5px;
+}
+
+li::marker {
+    color: #9b625c;
+}
+
+/* =================================
+   IMAGE
+================================= */
+
+img {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+
+    margin-top: 25px;
+    border: 6px solid #f8f2e8;
+    border-radius: 5px;
+
+    box-shadow: 0 5px 15px rgba(60, 40, 30, 0.15);
+}
+
+/* =================================
+   LINK
+================================= */
+
+a {
+    display: block;
+    width: fit-content;
+
+    margin-top: 20px;
+    padding: 10px 22px;
+
+    background-color: #743f43;
+    color: #fff8ed;
+
+    text-decoration: none;
+    border-radius: 5px;
+
+    transition: 0.3s;
+}
+
+a:hover {
+    background-color: #a36d61;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   TABLE
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    margin-top: 20px;
+    background-color: #f8f2e8;
+
+    box-shadow: 0 4px 12px rgba(75, 48, 38, 0.08);
+}
+
+th {
+    background-color: #743f43;
+    color: #fff8ed;
+    padding: 13px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+}
+
+th,
+td {
+    border: 1px solid #cbb69e;
+}
+
+tr:nth-child(even) {
+    background-color: #eee4d5;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px 5px;
+    }
+}
+
+
+
+/* GENERAL STYLE */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f3eee5;
+    font-family: 'Lora', serif;
+    color: #49352f;
+}
+
+/* PAGE TITLE */
+
+.page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #713d42;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-family: 'Lora', serif;
+    color: #806c5c;
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* CARD DESIGN */
+
+.card {
+    border: 1px solid #c8b69e;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: #faf7f0;
+    box-shadow: 4px 5px 12px rgba(77, 53, 42, 0.10);
+    transition: all 0.4s ease;
+}
+
+/* CARD IMAGE */
+
+.card-img-top {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* DIFFERENT CARD COLOURS */
+
+.card-one {
+    background-color: #eee5d7;
+}
+
+.card-two {
+    background-color: #eadbd4;
+}
+
+.card-three {
+    background-color: #e5e0d2;
+}
+
+/* CARD CONTENT */
+
+.card-body {
+    padding: 25px;
+    transition: all 0.4s ease;
+}
+
+.card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #713d42;
+}
+
+.card-text {
+    font-family: 'Lora', serif;
+    color: #59483d;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* BUTTON */
+
+.card-button {
+    background-color: #713d42;
+    color: #fffaf2;
+    border: 1px solid #713d42;
+    border-radius: 3px;
+    padding: 9px 20px;
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.card-button:hover {
+    background-color: #f3eee5;
+    color: #713d42;
+    border-color: #713d42;
+}
+
+/* HOVER EFFECT */
+
+.card-one:hover {
+    background-color: #713d42;
+    border-color: #713d42;
+    transform: translateY(-10px);
+}
+
+.card-two:hover {
+    background-color: #85664f;
+    border-color: #85664f;
+    transform: translateY(-10px);
+}
+
+.card-three:hover {
+    background-color: #686b50;
+    border-color: #686b50;
+    transform: translateY(-10px);
+}
+
+/* CHANGE TEXT COLOUR ON HOVER */
+
+.card-one:hover .card-title,
+.card-two:hover .card-title,
+.card-three:hover .card-title {
+    color: #fffaf2;
+}
+
+.card-one:hover .card-text,
+.card-two:hover .card-text,
+.card-three:hover .card-text {
+    color: #1f1b18;
+}
+
+/* IMAGE HOVER */
+
+.card:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .page-title {
+        font-size: 38px;
+    }
+
+    .card-img-top {
+        height: 210px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .page-title {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+}
+
