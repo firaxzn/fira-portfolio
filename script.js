@@ -23,13 +23,79 @@ themeButton.addEventListener("click", function() {
 
 });
 
-/* MINI DIGITAL CLOCK */
+/* MINI DIGITAL CLOCK - INTERNET TIME */
+
+let internetTime = null;
+let syncPerformance = null;
+
+async function syncInternetTime() {
+
+    try {
+
+        const response = await fetch(
+            "https://timeapi.io/api/Time/current/zone?timeZone=Asia%2FKuala_Lumpur",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Time API unavailable");
+        }
+
+        const data = await response.json();
+
+        const match = data.dateTime.match(
+            /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/
+        );
+
+        if (!match) {
+            throw new Error("Invalid time data");
+        }
+
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        const hour = Number(match[4]);
+        const minute = Number(match[5]);
+        const second = Number(match[6]);
+
+        // Convert Malaysia time to UTC timestamp
+        internetTime = Date.UTC(
+            year, month - 1, day,
+            hour, minute, second
+        ) - (8 * 60 * 60 * 1000);
+
+        syncPerformance = performance.now();
+
+        updateClock();
+
+        console.log("Malaysia time synced successfully!");
+
+    } catch (error) {
+
+        console.log("Internet time unavailable:", error);
+
+    }
+}
 
 function updateClock() {
 
-    const now = new Date();
+    let now;
+
+    if (internetTime !== null) {
+
+        now = new Date(
+            internetTime +
+            (performance.now() - syncPerformance)
+        );
+
+    } else {
+
+        now = new Date();
+
+    }
 
     const time = now.toLocaleTimeString("en-MY", {
+        timeZone: "Asia/Kuala_Lumpur",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
@@ -37,20 +103,105 @@ function updateClock() {
     });
 
     const date = now.toLocaleDateString("en-MY", {
+        timeZone: "Asia/Kuala_Lumpur",
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
     });
 
-    document.getElementById("clockTime").textContent = time;
-    document.getElementById("clockDate").textContent = date;
+    const clockTime = document.getElementById("clockTime");
+    const clockDate = document.getElementById("clockDate");
+
+    if (clockTime && clockDate) {
+        clockTime.textContent = time;
+        clockDate.textContent = date;
+    }
 }
 
+// Start clock
 updateClock();
+syncInternetTime();
 
+// Update every second
 setInterval(updateClock, 1000);
 
+// Resync with internet every 1 minute
+setInterval(syncInternetTime, 60000);
+
+/* DRAGGABLE MINI CLOCK */
+
+const miniClock = document.querySelector(".mini-clock");
+
+if (miniClock) {
+
+    let isDragging = false;
+    let hasMoved = false;
+    let offsetX = 0;
+    let offsetY = 0;
+    let startX = 0;
+    let startY = 0;
+
+    miniClock.addEventListener("pointerdown", function(e) {
+
+        isDragging = true;
+        hasMoved = false;
+
+        const rect = miniClock.getBoundingClientRect();
+
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+
+        startX = e.clientX;
+        startY = e.clientY;
+
+        miniClock.setPointerCapture(e.pointerId);
+    });
+
+    miniClock.addEventListener("pointermove", function(e) {
+
+        if (!isDragging) return;
+
+        if (
+            Math.abs(e.clientX - startX) > 5 ||
+            Math.abs(e.clientY - startY) > 5
+        ) {
+            hasMoved = true;
+        }
+
+        if (!hasMoved) return;
+
+        const x = Math.max(0, Math.min(
+            e.clientX - offsetX,
+            window.innerWidth - miniClock.offsetWidth
+        ));
+
+        const y = Math.max(0, Math.min(
+            e.clientY - offsetY,
+            window.innerHeight - miniClock.offsetHeight
+        ));
+
+        miniClock.style.position = "fixed";
+        miniClock.style.right = "auto";
+        miniClock.style.bottom = "auto";
+        miniClock.style.left = x + "px";
+        miniClock.style.top = y + "px";
+    });
+
+    miniClock.addEventListener("pointerup", function() {
+
+        if (isDragging && !hasMoved) {
+            miniClock.classList.toggle("clock-small");
+        }
+
+        isDragging = false;
+    });
+
+    miniClock.addEventListener("pointercancel", function() {
+        isDragging = false;
+    });
+
+}
 
 // Guess the Number Game
 const guessInput = document.getElementById("guessInput");

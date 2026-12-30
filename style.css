@@ -18,6 +18,9 @@ section {
 /* MINI DIGITAL CLOCK */
 
 .mini-clock {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
     position: absolute;
     top: 90px;
     right: 20px;
@@ -34,6 +37,10 @@ section {
     border-radius: 12px;
 
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.mini-clock:active {
+    cursor: grabbing;
 }
 
 #clockTime {
@@ -63,6 +70,50 @@ section {
     #clockDate {
         font-size: 8px;
     }
+}
+
+/* CLOCK TOGGLE BUTTON */
+
+#clockToggle {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 3px;
+}
+
+/* CLOCK DETAILS */
+
+.clock-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+/* MINI ICON MODE */
+
+.mini-clock.clock-small {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+}
+
+.mini-clock.clock-small .clock-details {
+    display: none;
+}
+
+.mini-clock.clock-small #clockToggle {
+    font-size: 21px;
+    padding: 0;
+}
+
+.mini-clock:not(.clock-small) #clockToggle {
+    display: none;
 }
 
 /* LIGHT MODE */
