@@ -469,6 +469,342 @@ if (memoryBoard) {
 }
 
 
+/* =================================
+   TIC TAC TOE GAME
+================================= */
+
+(function () {
+
+    const board = document.querySelectorAll(".tic-cell");
+    const status = document.getElementById("ticStatus");
+    const message = document.getElementById("ticMessage");
+
+    const restartButton = document.getElementById("ticRestart");
+    const resetButton = document.getElementById("ticReset");
+
+    const playerScoreText = document.getElementById("ticPlayerScore");
+    const computerScoreText = document.getElementById("ticComputerScore");
+    const drawScoreText = document.getElementById("ticDrawScore");
+
+    if (!board.length || !restartButton) return;
+
+    let gameBoard = ["", "", "", "", "", "", "", "", ""];
+
+    let gameActive = true;
+    let playerScore = 0;
+    let computerScore = 0;
+    let drawScore = 0;
+    let nextStarter = "X";
+
+    const winningCombinations = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+
+        [0, 4, 8],
+        [2, 4, 6]
+    ];
+
+    // Check winner
+
+    function checkWinner(mark) {
+
+        return winningCombinations.find(combination => {
+
+            return combination.every(index => {
+                return gameBoard[index] === mark;
+            });
+
+        });
+
+    }
+
+    // Update board
+
+    function updateBoard() {
+
+        board.forEach((cell, index) => {
+
+            cell.textContent =  gameBoard[index] === "X" ? "🥨" :
+                                gameBoard[index] === "O" ? "🍩" : "";
+
+            cell.disabled = gameBoard[index] !== "" || !gameActive;
+
+            cell.classList.toggle(
+                "player-mark",
+                gameBoard[index] === "X"
+            );
+
+            cell.classList.toggle(
+                "computer-mark",
+                gameBoard[index] === "O"
+            );
+
+        });
+
+    }
+
+    // Check game result
+
+    function checkGameResult(mark) {
+
+        const winningLine = checkWinner(mark);
+
+        if (winningLine) {
+
+            gameActive = false;
+
+            winningLine.forEach(index => {
+                board[index].classList.add("winner");
+            });
+
+            if (mark === "X") {
+
+                playerScore++;
+
+                nextStarter = "X";
+
+                status.textContent = "You won! Well played!";
+                message.textContent = "Congratulations! ✨";
+
+            } else {
+
+                computerScore++;
+
+                nextStarter = "O";
+
+                status.textContent = "Computer wins this round!";
+                message.textContent = "Try again!";
+
+            }
+
+            updateScores();
+            updateBoard();
+
+            return true;
+
+        }
+
+        if (gameBoard.every(cell => cell !== "")) {
+
+            gameActive = false;
+
+            drawScore++;
+
+            nextStarter = nextStarter === "X" ? "O" : "X";
+
+            status.textContent = "It's a draw!";
+            message.textContent = "Good game!";
+
+            updateScores();
+            updateBoard();
+
+            return true;
+
+        }
+
+        return false;
+
+    }
+
+    // Computer move
+
+    function computerMove() {
+
+        if (!gameActive) return;
+
+        let available = gameBoard
+            .map((value, index) => value === "" ? index : null)
+            .filter(index => index !== null);
+
+        // Find winning or blocking move
+
+        function findBestMove(mark) {
+
+            for (let index of available) {
+
+                gameBoard[index] = mark;
+
+                const wins = checkWinner(mark);
+
+                gameBoard[index] = "";
+
+                if (wins) return index;
+
+            }
+
+            return null;
+
+        }
+
+        let move = findBestMove("O");
+
+        if (move === null) {
+            move = findBestMove("X");
+        }
+
+        // Take center
+
+        if (move === null && gameBoard[4] === "") {
+            move = 4;
+        }
+
+        // Take a corner
+
+        if (move === null) {
+
+            const corners = [0, 2, 6, 8].filter(index => {
+                return gameBoard[index] === "";
+            });
+
+            if (corners.length > 0) {
+                move = corners[
+                    Math.floor(Math.random() * corners.length)
+                ];
+            }
+
+        }
+
+        // Choose remaining square
+
+        if (move === null) {
+
+            move = available[
+                Math.floor(Math.random() * available.length)
+            ];
+
+        }
+
+        gameBoard[move] = "O";
+
+        updateBoard();
+
+        if (!checkGameResult("O")) {
+
+            status.textContent = "Your turn! Choose a square.";
+
+        }
+
+    }
+
+    // Player move
+
+    function playerMove(index) {
+
+        if (!gameActive || gameBoard[index] !== "") return;
+
+        gameBoard[index] = "X";
+
+        updateBoard();
+
+        if (checkGameResult("X")) return;
+
+        gameActive = false;
+
+        status.textContent = "Computer is thinking...";
+
+        setTimeout(() => {
+
+            gameActive = true;
+
+            computerMove();
+
+        }, 500);
+
+    }
+
+    // Update score
+
+    function updateScores() {
+
+        playerScoreText.textContent = playerScore;
+        computerScoreText.textContent = computerScore;
+        drawScoreText.textContent = drawScore;
+
+    }
+
+    // Computer starts first
+
+function computerStarts() {
+
+    gameBoard = ["", "", "", "", "", "", "", "", ""];
+
+    gameBoard[4] = "O";
+
+    gameActive = true;
+
+    status.textContent = "Computer starts first!";
+    message.textContent = "Your turn!";
+
+    updateBoard();
+
+}
+
+    // Restart round
+
+function restartGame() {
+
+    gameBoard = ["", "", "", "", "", "", "", "", ""];
+
+    gameActive = true;
+
+    board.forEach(cell => {
+        cell.classList.remove("winner");
+    });
+
+    if (nextStarter === "O") {
+
+        computerStarts();
+
+    } else {
+
+        status.textContent = "Your turn! Choose a square.";
+        message.textContent = "Let's play!";
+
+        updateBoard();
+
+    }
+
+}
+    // Reset all scores
+
+    function resetScores() {
+
+        playerScore = 0;
+        computerScore = 0;
+        drawScore = 0;
+
+        updateScores();
+        restartGame();
+
+    }
+
+    // Button events
+
+    board.forEach((cell, index) => {
+
+        cell.addEventListener("click", function () {
+            playerMove(index);
+        });
+
+    });
+
+    restartButton.addEventListener("click", restartGame);
+
+    resetButton.addEventListener("click", resetScores);
+
+    // Start game
+
+    updateBoard();
+    updateScores();
+
+})();
+
+
 
 /* COMMENT PAGE */
 
@@ -796,14 +1132,14 @@ if (rushGame) {
 
     clearInterval(timer);
 
-    timeLeft = 10;
+    timeLeft = 4;
 
     timer = setInterval(function () {
 
         timeLeft -= 0.05;
 
         patienceBar.style.width =
-            (timeLeft / 10 * 100) + "%";
+            (timeLeft / 4 * 100) + "%";
 
         if (timeLeft <= 0) {
             clearInterval(timer);
@@ -939,3 +1275,256 @@ if (backToTop) {
     });
 
 }
+
+
+
+/* =====================================
+   COLOR SEQUENCE GAME
+===================================== */
+
+(function () {
+
+    const colorButtons = document.querySelectorAll(".color-btn");
+
+    const startButton = document.getElementById("colorStart");
+
+    const scoreText = document.getElementById("colorScore");
+    const levelText = document.getElementById("colorLevel");
+    const bestText = document.getElementById("colorBest");
+
+    const statusText = document.getElementById("colorStatus");
+    const messageText = document.getElementById("colorMessage");
+
+    if (!colorButtons.length || !startButton) return;
+
+    let sequence = [];
+    let playerSequence = [];
+
+    let level = 1;
+    let score = 0;
+
+    let gameActive = false;
+    let canClick = false;
+
+    let bestScore = Number(localStorage.getItem("colorBest")) || 0;
+
+    bestText.textContent = bestScore;
+
+    // Play color animation
+
+    function flashColor(color) {
+
+        const button = document.querySelector(
+            '.color-btn[data-color="' + color + '"]'
+        );
+
+        if (!button) return;
+
+        button.classList.add("active");
+
+        setTimeout(function () {
+            button.classList.remove("active");
+        }, 400);
+
+    }
+
+    // Add next random color
+
+    function nextRound() {
+
+        playerSequence = [];
+
+        const colors = ["pink", "purple", "blue", "yellow"];
+
+        const randomColor = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+        sequence.push(randomColor);
+
+        levelText.textContent = level;
+
+        statusText.textContent = "Watch the colors!";
+        messageText.textContent = "Remember the sequence...";
+
+        canClick = false;
+
+        let index = 0;
+
+        const interval = setInterval(function () {
+
+            flashColor(sequence[index]);
+
+            index++;
+
+            if (index >= sequence.length) {
+
+                clearInterval(interval);
+
+                setTimeout(function () {
+
+                    canClick = true;
+
+                    statusText.textContent = "Your turn!";
+                    messageText.textContent = "Repeat the sequence!";
+
+                }, 500);
+
+            }
+
+        }, 800);
+
+    }
+
+    // Start game
+
+    function startGame() {
+
+        sequence = [];
+        playerSequence = [];
+
+        level = 1;
+        score = 0;
+
+        gameActive = true;
+        canClick = false;
+
+        scoreText.textContent = score;
+        levelText.textContent = level;
+
+        startButton.textContent = "Restart Game";
+
+        nextRound();
+
+    }
+
+    // Player clicks color
+
+    function playerClick(color) {
+
+        if (!gameActive || !canClick) return;
+
+        flashColor(color);
+
+        playerSequence.push(color);
+
+        const currentIndex = playerSequence.length - 1;
+
+        // Check answer
+
+        if (playerSequence[currentIndex] !== sequence[currentIndex]) {
+
+            gameOver();
+
+            return;
+
+        }
+
+        // Completed sequence
+
+        if (playerSequence.length === sequence.length) {
+
+            canClick = false;
+
+            score += 10;
+
+            scoreText.textContent = score;
+
+            if (score > bestScore) {
+
+                bestScore = score;
+
+                bestText.textContent = bestScore;
+
+                localStorage.setItem("colorBest", bestScore);
+
+            }
+
+            level++;
+
+            statusText.textContent = "Excellent!";
+
+            messageText.textContent = "Get ready for the next round! ✨";
+
+            setTimeout(function () {
+
+                nextRound();
+
+            }, 1000);
+
+        }
+
+    }
+
+    // Game over
+
+    function gameOver() {
+
+        gameActive = false;
+        canClick = false;
+
+        statusText.textContent = "Game Over!";
+        messageText.textContent = "Your final score: " + score;
+
+        startButton.textContent = "Play Again";
+
+    }
+
+    // Button events
+
+    colorButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const color = button.dataset.color;
+
+            playerClick(color);
+
+        });
+
+    });
+
+    startButton.addEventListener("click", startGame);
+
+})();
+
+
+
+/* MINI GAME DROPDOWN */
+
+const gameMenuButton = document.getElementById("gameMenuButton");
+const gameMenuList = document.getElementById("gameMenuList");
+const gameDropdown = document.querySelector(".game-dropdown");
+
+gameMenuButton.addEventListener("click", function() {
+
+    gameMenuList.classList.toggle("show");
+    gameDropdown.classList.toggle("open");
+
+});
+
+// Close menu after selecting a game
+
+document.querySelectorAll(".game-menu-list a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        gameMenuList.classList.remove("show");
+        gameDropdown.classList.remove("open");
+
+    });
+
+});
+
+// Close menu when clicking outside
+
+document.addEventListener("click", function(event) {
+
+    if (!gameDropdown.contains(event.target)) {
+
+        gameMenuList.classList.remove("show");
+        gameDropdown.classList.remove("open");
+
+    }
+
+});

@@ -51,10 +51,35 @@
     <main class="game-container">
 
         <p class="decoration">✧ ── ♡ ── ✧</p>
+        <div class="game-heading">
+        <h1 class="page-title">Mini Games</h1>
 
-        <h1 class="page-title">Mini Game</h1>
 
-        <section class="game-card">
+<!-- MINI GAME QUICK MENU -->
+
+<div class="game-dropdown">
+
+    <button class="game-menu-button" id="gameMenuButton">
+        🎮
+    </button>
+
+    <div class="game-menu-list" id="gameMenuList">
+
+        <a href="#guessGame">🎲 Guess The Number</a>
+        <a href="#fruitGame">🍎 Fruit Catcher</a>
+        <a href="#memoryGame">🎀 Memory Matching</a>
+        <a href="#bakeryGame">🥐 Bakery Rush</a>
+        <a href="#ticGame">❀ Tic Tac Toe</a>
+        <a href="#colorGame">🌈 Color Sequence</a>
+        
+
+    </div>
+
+</div>
+
+</div>
+
+        <section class="game-card" id="guessgame">
 
             <p class="game-icon">🎲</p>
 
@@ -80,7 +105,7 @@
         </section>
 
         
-<section class="game-card">
+<section class="game-card" id="fruitGame">
 
     <p class="game-icon">🍎</p>
 
@@ -113,7 +138,7 @@
 
 <!-- MEMORY MATCHING GAME -->
 
-<section class="game-card memory-game">
+<section class="game-card memory-game" id="memoryGame">
 
     <p class="game-icon">🎀</p>
 
@@ -164,12 +189,12 @@
 
 
 <!-- BAKERY RUSH GAME -->
-<section class="game-card bakery-game">
+<section class="game-card bakery-game" id="bakeryGame">
 
     <p class="game-icon">🥐</p>
     <h2>Bakery Rush</h2>
 
-    <p class="game-description">
+    <p>
         Serve your customers before they run out of patience!
     </p>
 
@@ -228,6 +253,7 @@
 
 </section>
 
+
 <!-- BAKERY POPUP -->
 <div id="rushPopup" class="rush-popup">
     <div class="rush-popup-content">
@@ -238,6 +264,135 @@
         </p>
     </div>
 </div>
+
+
+<!-- TIC TAC TOE GAME -->
+
+<section class="game-card tic-game" id="ticGame">
+
+    <p class="game-icon">❀</p>
+
+    <h2>Tic Tac Toe</h2>
+
+    <p>
+        A little game of X and O. Can you beat the computer?
+    </p>
+
+    <div class="tic-info">
+
+        <div>
+            <span>YOU</span>
+            <strong id="ticPlayerScore">0</strong>
+        </div>
+
+        <div>
+            <span>DRAWS</span>
+            <strong id="ticDrawScore">0</strong>
+        </div>
+
+        <div>
+            <span>COMPUTER</span>
+            <strong id="ticComputerScore">0</strong>
+        </div>
+
+    </div>
+
+    <p id="ticStatus" class="tic-status">
+        Your turn! Choose a square.
+    </p>
+
+    <div class="tic-board" id="ticBoard">
+
+        <button class="tic-cell" data-index="0"></button>
+        <button class="tic-cell" data-index="1"></button>
+        <button class="tic-cell" data-index="2"></button>
+
+        <button class="tic-cell" data-index="3"></button>
+        <button class="tic-cell" data-index="4"></button>
+        <button class="tic-cell" data-index="5"></button>
+
+        <button class="tic-cell" data-index="6"></button>
+        <button class="tic-cell" data-index="7"></button>
+        <button class="tic-cell" data-index="8"></button>
+
+    </div>
+
+    <p class="tic-message" id="ticMessage">
+        Let's play!
+    </p>
+
+    <div class="tic-buttons">
+
+        <button id="ticRestart">
+            Play Again
+        </button>
+
+        <button id="ticReset">
+            Reset Score
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- COLOR SEQUENCE GAME -->
+
+<section class="game-card color-game" id="colorGame">
+
+    <p class="game-icon">🌈</p>
+
+    <h2>Color Sequence</h2>
+
+    <p>
+        Remember the colors and repeat the sequence!
+    </p>
+
+    <div class="color-info">
+
+        <div>
+            <span>SCORE</span>
+            <strong id="colorScore">0</strong>
+        </div>
+
+        <div>
+            <span>LEVEL</span>
+            <strong id="colorLevel">1</strong>
+        </div>
+
+        <div>
+            <span>BEST</span>
+            <strong id="colorBest">0</strong>
+        </div>
+
+    </div>
+
+    <p id="colorStatus" class="color-status">
+        Ready to play?
+    </p>
+
+    <div class="color-board">
+
+        <button class="color-btn pink" data-color="pink"></button>
+
+        <button class="color-btn purple" data-color="purple"></button>
+
+        <button class="color-btn blue" data-color="blue"></button>
+
+        <button class="color-btn yellow" data-color="yellow"></button>
+
+    </div>
+
+    <p id="colorMessage" class="color-message">
+        Press Start Game to begin!
+    </p>
+
+    <button id="colorStart">
+        Start Game
+    </button>
+
+</section>
+
 
 
         <p class="decoration">✧ ── ♡ ── ✧</p>
